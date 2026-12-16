@@ -61,17 +61,17 @@ test('sélection et validation accessibles au clavier', async ({ page }) => {
   await expect(page.locator('#attempts')).toHaveText('1 / 10');
 });
 
-test('affichage étroit sans débordement horizontal et capture de contrôle', async ({ page }) => {
+test('affichage étroit sans débordement horizontal et capture de contrôle', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await choose(page, ['rouge', 'bleu', 'vert']);
   await page.getByLabel('Position 4').selectOption('rouge');
   await page.getByRole('button', { name: 'Valider la proposition' }).click();
   await expect(page.getByRole('button', { name: 'Valider la proposition' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({ path: '../work/code-secret-etape-2-mobile.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('mobile.png'), fullPage: true });
 });
 
-test('les indices du vrai moteur apparaissent et le secret reste caché', async ({ page }) => {
+test('les indices du vrai moteur apparaissent et le secret reste caché', async ({ page }, testInfo) => {
   await choose(page, ['rouge', 'rouge', 'rouge', 'rouge']);
   await page.getByRole('button', { name: 'Valider la proposition' }).click();
   await expect(page.locator('.indices')).toHaveText('2 bien placées · 0 mal placées');
@@ -79,7 +79,20 @@ test('les indices du vrai moteur apparaissent et le secret reste caché', async 
   await page.getByRole('button', { name: 'Valider la proposition' }).click();
   await expect(page.locator('.indices').nth(1)).toHaveText('1 bien placée · 2 mal placées');
   expect(await page.evaluate(() => typeof window.codeSecretTest)).toBe('undefined');
-  await page.screenshot({ path: '../work/code-secret-etape-2-desktop.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('desktop.png'), fullPage: true });
+});
+
+test('modifier une couleur avant validation enregistre uniquement le choix final', async ({ page }) => {
+  await choose(page, ['rouge', 'bleu', 'bleu', 'vert']);
+  await page.getByLabel('Position 2').selectOption('rouge');
+  await expect(page.locator('#attempts')).toHaveText('0 / 10');
+  await expect(page.locator('#history li')).toHaveCount(0);
+  await expect(page.locator('#selection-count')).toHaveText('4 / 4 couleurs');
+  await page.locator('#validate').click();
+  await expect(page.locator('#history .color-chip')).toHaveText(['rouge', 'rouge', 'bleu', 'vert']);
+  await expect(page.locator('.indices')).toHaveText('4 bien placées · 0 mal placées');
+  await expect(page.locator('#attempts')).toHaveText('1 / 10');
+  await expect(page.locator('#feedback')).toContainText('Bravo');
 });
 
 test('victoire à dix, commandes bloquées puis nouvelle partie', async ({ page }) => {
