@@ -55,4 +55,3 @@ npm test
 `npm test` exécute [tests/engine.test.cjs](../tests/engine.test.cjs), puis les tests navigateur dans `tests/` sur le fichier HTML réel, dont [tests/api.spec.cjs](../tests/api.spec.cjs). Résultat local observé sur la version 0.4.0 : **14 tests du moteur réussis et 31 tests navigateur réussis**. `npm run test:unit`, `npm run test:browser` et `npm run test:api` lancent chaque groupe séparément.
 
 Dans cet environnement, les dépendances proviennent du cache npm et Chromium était déjà téléchargé. `npm ci` sert à réinstaller depuis `package-lock.json` ; il n’a pas été exécuté lors de cette étape. La configuration est dans [playwright.config.cjs](../playwright.config.cjs). Les diagnostics d’échec restent dans `test-results/`, hors Git. Les secrets imposés et générateurs contrôlés appartiennent aux tests ; une partie normale tire son code au hasard.
-
