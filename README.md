@@ -25,6 +25,8 @@ J’ai demandé une présentation sobre et élégante dans des tons bruns, rose 
 
 J’ai confié à Codex la mise en œuvre, l’intégration de l’API et les tests automatisés. J’ai également essayé le jeu et l’API à la main. Les contrôles automatisés ci-dessous ont été exécutés par Codex ; ils ne remplacent pas mes explications personnelles ni l’essai sur un téléphone réel.
 
+Ce projet m’a fait découvrir le vibe coding et m’a appris à utiliser Codex.
+
 ## Vérifications : attendu et obtenu
 
 **Le 16 décembre 2026, sous Windows, Node.js et Chromium/Playwright 1.65.0 : 14 tests du moteur et 36 tests navigateur réussis localement**, dont 21 scénarios API. Les tests navigateur utilisent le vrai HTML et le même moteur que le jeu. La version applicative contrôlée est 0.4.0, fichiers identiques au commit `78465fa`. Les tests complétés sont fournis dans cette branche.
@@ -48,11 +50,11 @@ J’ai confié à Codex la mise en œuvre, l’intégration de l’API et les te
 
 Les [vérifications historiques](docs/historique-verifications.md) conservent les observations précédentes et les essais manuels déclarés. Aucun défaut fonctionnel supplémentaire n’a été reproduit pendant la revue actuelle. Les captures de test sont désormais écrites dans `test-results/`, à l’intérieur du dépôt et hors des fichiers suivis par Git.
 
-## Essais personnels à préciser
+## Essais personnels
 
-- **Appareils déclarés par l’étudiante : Windows et iPhone.** Le modèle d’iPhone, le navigateur, la version du jeu et le résultat concret concernant les choix tactiles, la lisibilité et l’accès aux boutons restent à préciser. Les tests simulés ci-dessus ne les remplacent pas.
+- **Essai réel sur smartphone : iPhone 14, Safari.** J’ai essayé les choix tactiles, la lisibilité des textes et l’accès aux boutons : tout fonctionnait correctement. Observation rapportée par l’étudiante le 16 décembre 2026, sans observation directe de son écran par Codex. La version d’iOS et la version du jeu au moment de cet essai n’ont pas été relevées ; ce résultat ne vaut pas pour tous les appareils.
 - **Retour reçu :** un camarade a essayé mon jeu et l’API ; aucun bug n’a été signalé. Il s’agit d’un retour reçu, distinct du retour demandé après mon propre essai du jeu d’un camarade.
-- **Mon essai du jeu d’un camarade : à compléter** avec une observation réelle, par exemple une commande facile à comprendre et un point à améliorer. Aucun résultat n’est inventé.
+- **Mon essai du jeu d’un camarade :** j’ai trouvé les indications utiles pour comprendre mes erreurs et avancer plus facilement vers la solution. Comme amélioration, je proposerais une présentation plus sobre visuellement. Retour personnel communiqué le 16 décembre 2026 ; le nom du camarade n’est pas publié.
 
 ## Reprendre le projet et relancer les tests
 
@@ -91,7 +93,7 @@ Pas de sauvegarde de partie : recharger remet en attente. Aucun essai exhaustif 
 
 Avant la remise du **18 décembre 2026 au soir** (heure et espace exacts sur Cyberlearn) :
 
-1. Préciser l’essai réel sur smartphone et ajouter mon retour après essai du jeu d’un camarade.
+1. Les observations de l’essai sur iPhone 14 avec Safari et mon retour sur le jeu d’un camarade sont renseignés ci-dessus.
 2. Relire et fusionner la branche de travail, puis repérer la version retenue avec le tag **final**. Vérifier que GitHub Pages sert cette même version et rejouer les contrôles publiés.
 3. Déposer sur Cyberlearn **jalon2_nomdefamille.docx**, avec mon nom à la place de nomdefamille, contenant les liens du dépôt, du jeu publié et le tag **final**.
 4. Ajouter séparément une capsule individuelle de **4 à 5 minutes** : écran et voix, ou PowerPoint avec captures et voix intégrée. Montrer le jeu, une règle vérifiée, un test et une correction ; expliquer une décision avec Codex, un apprentissage et une limite réelle.
