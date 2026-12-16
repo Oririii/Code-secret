@@ -29,7 +29,7 @@ Ce projet m’a fait découvrir le vibe coding et m’a appris à utiliser Codex
 
 ## Vérifications : attendu et obtenu
 
-**Le 16 décembre 2026, sous Windows, Node.js et Chromium/Playwright 1.65.0 : 14 tests du moteur et 36 tests navigateur réussis localement**, dont 21 scénarios API. Les tests navigateur utilisent le vrai HTML et le même moteur que le jeu. La version applicative contrôlée est 0.4.0, fichiers identiques au commit `78465fa`. Les tests complétés sont fournis dans cette branche.
+**Le 16 décembre 2026, sous Windows, Node.js et Chromium/Playwright 1.65.0 : 14 tests du moteur et 36 tests navigateur réussis localement**, dont 21 scénarios API. Les tests navigateur utilisent le vrai HTML et le même moteur que le jeu. La version applicative contrôlée est 0.4.0, fichiers identiques au commit `78465fa`. Les tests complétés et les observations personnelles ont été fusionnés dans `main`.
 
 | Comportement | Action et attendu | Obtenu le 16 décembre |
 | --- | --- | --- |
@@ -94,8 +94,8 @@ Pas de sauvegarde de partie : recharger remet en attente. Aucun essai exhaustif 
 Avant la remise du **18 décembre 2026 au soir** (heure et espace exacts sur Cyberlearn) :
 
 1. Les observations de l’essai sur iPhone 14 avec Safari et mon retour sur le jeu d’un camarade sont renseignés ci-dessus.
-2. Relire et fusionner la branche de travail, puis repérer la version retenue avec le tag **final**. Vérifier que GitHub Pages sert cette même version et rejouer les contrôles publiés.
+2. Les améliorations et les observations personnelles sont fusionnées dans `main`. Repérer la version retenue avec le tag **final**, puis vérifier que GitHub Pages sert les mêmes fichiers du jeu. Les 21 scénarios API ont aussi réussi après la première fusion ; la deuxième fusion modifie uniquement le README.
 3. Déposer sur Cyberlearn **jalon2_nomdefamille.docx**, avec mon nom à la place de nomdefamille, contenant les liens du dépôt, du jeu publié et le tag **final**.
 4. Ajouter séparément une capsule individuelle de **4 à 5 minutes** : écran et voix, ou PowerPoint avec captures et voix intégrée. Montrer le jeu, une règle vérifiée, un test et une correction ; expliquer une décision avec Codex, un apprentissage et une limite réelle.
 
-Les critères C1, C2 et C3 portent aussi sur mes explications et les preuves remises ; les tests seuls ne garantissent pas la validation. Aucun ZIP, rapport d’audit ni extrait de conversation n’est demandé. Vidéo, Word de remise et conversations restent hors GitHub public. L’étudiante effectue les dépôts Cyberlearn et les fusions ; les branches de travail et leurs commits sont autorisés.
+Les critères C1, C2 et C3 portent aussi sur mes explications et les preuves remises ; les tests seuls ne garantissent pas la validation. Aucun ZIP, rapport d’audit ni extrait de conversation n’est demandé. Vidéo, Word de remise et conversations restent hors GitHub public. L’étudiante effectue les dépôts Cyberlearn. Depuis le 16 décembre 2026, elle autorise Codex à publier directement les modifications du projet sur `main`.

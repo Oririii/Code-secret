@@ -14,9 +14,9 @@
 
 ## Git et confidentialité
 
-- Travailler par défaut sur `dev` ou `feat/...`. Publier sur `main` seulement si l’utilisateur le demande explicitement ; cette autorisation a été donnée pour l’intégration de l’API commune 0.2. Ne pas forcer une mise à jour.
+- L’étudiante a explicitement autorisé, le 16 décembre 2026, la publication directe des modifications sur `main`. Utiliser le plugin GitHub pour vérifier le dépôt en ligne et publier les fichiers lorsqu’il le permet. Relire l’état distant avant chaque publication, préserver les modifications existantes et ne pas forcer une mise à jour.
 - Les commits et push sur les branches de travail sont autorisés. Faire un commit à chaque changement important après les vérifications adaptées.
-- L’utilisateur crée les pull requests et effectue les fusions, sauf demande explicite contraire. Ne pas créer les tags de rendu avant que les versions soient prêtes.
+- Les pull requests ne sont plus requises pour les publications autorisées sur `main`. Les éventuelles fusions restent à la charge de l’étudiante, sauf demande contraire. Ne pas créer les tags de rendu avant que les versions soient prêtes ; la création du tag `final` a été explicitement demandée.
 - Ne publier aucune conversation, pièce jointe privée, vidéo de remise, donnée personnelle ou secret d’accès. Les rendus Cyberlearn restent à la charge de l’étudiante.
 
 ## Vérification et restitution
