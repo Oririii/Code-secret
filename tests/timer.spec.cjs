@@ -15,7 +15,7 @@ async function submit(page, color) {
   await page.getByRole('button', { name: 'Valider la proposition' }).click();
 }
 
-test('seuil exact, clignotement rouge et jeu toujours disponible après cinq minutes', async ({ page }) => {
+test('seuil exact, clignotement rouge et jeu toujours disponible après cinq minutes', async ({ page }, testInfo) => {
   await expect(page.getByRole('timer')).toHaveText('00:00');
   await page.clock.fastForward(299000);
   await expect(page.getByRole('timer')).toHaveText('04:59');
@@ -32,7 +32,7 @@ test('seuil exact, clignotement rouge et jeu toujours disponible après cinq min
   await expect(page.locator('#attempts')).toHaveText('0 / 10');
   await submit(page, 'bleu');
   await expect(page.locator('#attempts')).toHaveText('1 / 10');
-  await page.screenshot({ path: '../work/code-secret-timer-desktop.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('timer-desktop.png'), fullPage: true });
 });
 
 test('nouvelle partie remet à zéro le temps et retire l’urgence', async ({ page }) => {
@@ -69,7 +69,7 @@ test('défaite fige le temps puis une nouvelle partie le relance', async ({ page
   await expect(page.getByRole('timer')).toHaveText('00:01');
 });
 
-test('réduction des animations : rouge fixe, message et mobile sans débordement', async ({ page }) => {
+test('réduction des animations : rouge fixe, message et mobile sans débordement', async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.clock.fastForward(301000);
@@ -77,5 +77,5 @@ test('réduction des animations : rouge fixe, message et mobile sans débordemen
   await expect(page.getByRole('timer')).toHaveCSS('color', 'rgb(165, 31, 45)');
   await expect(page.getByRole('timer')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({ path: '../work/code-secret-timer-mobile.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('timer-mobile.png'), fullPage: true });
 });

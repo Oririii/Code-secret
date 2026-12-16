@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
 });
 
-test('le chargement attend le clic sans code ni chronomètre', async ({ page }) => {
+test('le chargement attend le clic sans code ni chronomètre', async ({ page }, testInfo) => {
   expect(await page.evaluate(() => window.randomCalls)).toBe(0);
   await expect(page.locator('#validate')).toBeDisabled();
   for (let i = 1; i <= 4; i++) await expect(page.getByLabel(`Position ${i}`)).toBeDisabled();
@@ -25,7 +25,7 @@ test('le chargement attend le clic sans code ni chronomètre', async ({ page }) 
   await expect(page.locator('#attempts')).toHaveText('0 / 10');
   await expect(page.locator('#history li')).toHaveCount(0);
   expect(await page.evaluate(() => window.randomCalls)).toBe(0);
-  await page.screenshot({ path: '../work/code-secret-attente.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('attente.png'), fullPage: true });
 });
 
 test('un clic tire quatre couleurs et démarre le temps, puis le redémarrage retire un code', async ({ page }) => {

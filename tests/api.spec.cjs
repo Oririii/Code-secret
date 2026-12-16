@@ -187,3 +187,68 @@ test('sans argument, undefined et objet vide démarrent chacun une partie aléat
   const states = await page.evaluate(async () => [await codeSecretTest.startGame(), await codeSecretTest.startGame(undefined), await codeSecretTest.startGame({})]);
   for (const s of states) expect(s).toEqual({ ...empty, status: 'playing' });
 });
+
+// Alterner réellement les commandes : une API correcte dans un jeu séparé ne suffit pas.
+for (const end of ['won', 'lost']) for (const finishWith of ['interface', 'API']) {
+  test(`${end} par ${finishWith} : historique, refus et redémarrage partagés`, async ({ page }) => {
+    await page.evaluate(async () => {
+      await codeSecretTest.startGame({ secret: ['rouge','rouge','bleu','vert'] });
+      await codeSecretTest.submitGuess(['rouge','bleu','rouge','vert']);
+    });
+    await expect(page.locator('#history .color-chip')).toHaveText([R,B,R,V]);
+    await expect(page.locator('.indices')).toHaveText('2 bien placées · 2 mal placées');
+
+    const choose = async guess => {
+      for (const [i, color] of guess.entries()) await page.getByLabel(`Position ${i + 1}`).selectOption(color);
+    };
+    await choose([O,O,O,O]);
+    await page.locator('#validate').click();
+    const before = await page.evaluate(() => codeSecretTest.getState());
+    expect(before.attempts).toBe(2);
+    expect(before.history.map(entry => entry.guess)).toEqual([[R,B,R,V], [O,O,O,O]]);
+
+    // Un refus depuis chaque accès conserve le même historique et les derniers indices.
+    await page.getByLabel('Position 4').selectOption('');
+    await page.locator('#validate').click();
+    const uiRefusal = await page.evaluate(() => codeSecretTest.getState());
+    expect(uiRefusal.lastError.code).toBe('invalid-length');
+    expect({ ...uiRefusal, lastError: null }).toEqual(before);
+    const apiRefusal = await page.evaluate(async () => await codeSecretTest.submitGuess(['rouge']));
+    expect(apiRefusal).toEqual(uiRefusal);
+    await expect(page.locator('#error')).toContainText('quatre couleurs');
+    await expect(page.locator('#history li')).toHaveCount(2);
+
+    await page.evaluate(async () => {
+      for (let i = 0; i < 7; i++) await codeSecretTest.submitGuess(['orange','orange','orange','orange']);
+    });
+    const lastGuess = end === 'won' ? [R,R,B,V] : [O,O,O,O];
+    if (finishWith === 'interface') {
+      await choose(lastGuess);
+      await page.locator('#validate').click();
+    } else {
+      await page.evaluate(async guess => await codeSecretTest.submitGuess(guess), lastGuess);
+    }
+    const final = await page.evaluate(() => codeSecretTest.getState());
+    expect(final.status).toBe(end);
+    expect(final.attempts).toBe(10);
+    expect(final.lastError).toBeNull();
+    await expect(page.locator('#history li')).toHaveCount(10);
+    await expect(page.locator('#history li').first().locator('.color-chip')).toHaveText([R,B,R,V]);
+    await expect(page.locator('#feedback')).toContainText(end === 'won' ? 'Bravo' : 'épuisés');
+    await expect(page.locator('#validate')).toBeDisabled();
+    await page.locator('#guess-form').dispatchEvent('submit');
+    expect(await page.evaluate(() => codeSecretTest.getState())).toEqual(final);
+    const refused = await page.evaluate(async () => await codeSecretTest.submitGuess(null));
+    expect(refused.lastError.code).toBe('game-finished');
+    expect({ ...refused, lastError: null }).toEqual(final);
+
+    // Redémarrer par l'autre accès, puis comparer écran et état.
+    if (finishWith === 'interface') await page.evaluate(async () => await codeSecretTest.startGame());
+    else await page.locator('#restart').click();
+    expect(await page.evaluate(() => codeSecretTest.getState())).toEqual({ ...empty, status: 'playing' });
+    await expect(page.locator('#history li')).toHaveCount(0);
+    await expect(page.locator('#selection-count')).toHaveText('0 / 4 couleurs');
+    await expect(page.locator('#error')).toBeEmpty();
+    await expect(page.locator('#validate')).toBeEnabled();
+  });
+}
